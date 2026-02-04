@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   MessageCircle,
   FileText,
@@ -17,9 +17,11 @@ import {
   Zap,
   Layers,
   LayoutGrid,
-  Sparkles
+  Sparkles,
+  MapPin
 } from 'lucide-react';
 
+// Use a single file approach to match Gemini AI Canvas behavior
 const App = () => {
   const [activeTab, setActiveTab] = useState('apk');
   const [showChat, setShowChat] = useState(false);
@@ -27,7 +29,7 @@ const App = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
-  // User details
+  // User details integration
   const WA_NUMBER = "6285156329214";
   const WA_LINK = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent("Halo Grandcom! Saya tertarik untuk order. Bisa info lebih lanjut?")}`;
   const INSTAGRAM_LINK = "https://instagram.com/rumahcetakgrandcom";
@@ -74,7 +76,7 @@ const App = () => {
       {/* Navigation */}
       <nav className={`fixed w-full z-50 transition-all duration-500 ${scrolled ? 'py-4 bg-white/90 backdrop-blur-2xl border-b border-orange-100 shadow-sm' : 'py-8 bg-transparent'}`}>
         <div className="max-w-7xl mx-auto px-6 flex items-center justify-between font-sans">
-          <div className="flex items-center gap-3 group cursor-pointer">
+          <div className="flex items-center gap-3 group cursor-pointer" onClick={() => window.scrollTo(0, 0)}>
             <div className="w-12 h-12 bg-[#FF6600] rounded-2xl flex items-center justify-center text-white font-black text-2xl rotate-3 group-hover:rotate-0 transition-transform shadow-xl shadow-orange-200">G</div>
             <div className="flex flex-col">
               <span className="font-black text-2xl leading-none tracking-tighter uppercase italic">Grandcom</span>
@@ -83,32 +85,32 @@ const App = () => {
           </div>
 
           <div className="hidden md:flex items-center gap-12 font-bold text-[11px] tracking-[0.2em] uppercase">
-            <a href="#katalog" className="hover:text-[#FF6600] transition-colors">Catalog</a>
-            <a href="#layanan" className="hover:text-[#FF6600] transition-colors">Services</a>
+            <a href="#katalog" className="hover:text-[#FF6600] transition-colors no-underline text-inherit">Catalog</a>
+            <a href="#footer" className="hover:text-[#FF6600] transition-colors no-underline text-inherit">Contact</a>
             <a href={WA_LINK} target="_blank" rel="noopener noreferrer" className="bg-[#1A1A1A] text-white px-8 py-4 rounded-full hover:bg-[#FF6600] transition-all shadow-xl active:scale-95 no-underline">
               Start Project
             </a>
           </div>
 
-          <button className="md:hidden" onClick={() => setIsMenuOpen(!isMenuOpen)}>
+          <button className="md:hidden text-[#1A1A1A]" onClick={() => setIsMenuOpen(!isMenuOpen)}>
             {isMenuOpen ? <X size={28} /> : <Menu size={28} />}
           </button>
         </div>
 
-        {/* Mobile Menu Panel */}
-        <div className={`md:hidden fixed inset-0 z-50 bg-white transform transition-transform duration-300 ${isMenuOpen ? 'translate-x-0' : 'translate-x-full'}`}>
-          <div className="p-6 flex flex-col h-full">
-            <div className="flex justify-between items-center mb-12">
+        {/* Mobile Menu Overlay */}
+        <div className={`fixed inset-0 z-50 bg-white/95 backdrop-blur-xl transition-transform duration-500 md:hidden ${isMenuOpen ? 'translate-x-0' : 'translate-x-full'}`}>
+          <div className="p-8 flex flex-col h-full">
+            <div className="flex justify-between items-center mb-16">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 bg-[#FF6600] rounded-xl flex items-center justify-center text-white font-black text-xl">G</div>
                 <span className="font-black text-xl tracking-tighter uppercase italic">Grandcom</span>
               </div>
-              <button onClick={() => setIsMenuOpen(false)}><X size={32} /></button>
+              <button onClick={() => setIsMenuOpen(false)} className="text-[#1A1A1A]"><X size={32} /></button>
             </div>
-            <div className="flex flex-col gap-8 font-sans text-2xl font-black uppercase tracking-tighter italic">
-              <a href="#katalog" onClick={() => setIsMenuOpen(false)} className="hover:text-[#FF6600]">Catalog</a>
-              <a href="#layanan" onClick={() => setIsMenuOpen(false)} className="hover:text-[#FF6600]">Services</a>
-              <a href={WA_LINK} target="_blank" rel="noopener noreferrer" className="bg-[#FF6600] text-white px-8 py-6 rounded-3xl text-center shadow-xl shadow-orange-200 no-underline">Start Project</a>
+            <div className="flex flex-col gap-10 font-sans text-4xl font-black uppercase tracking-tighter italic">
+              <a href="#katalog" onClick={() => setIsMenuOpen(false)} className="hover:text-[#FF6600] no-underline text-inherit">Catalog</a>
+              <a href="#footer" onClick={() => setIsMenuOpen(false)} className="hover:text-[#FF6600] no-underline text-inherit">Contact</a>
+              <a href={WA_LINK} target="_blank" rel="noopener noreferrer" className="bg-[#FF6600] text-white px-8 py-6 rounded-3xl text-center shadow-xl shadow-orange-200 no-underline text-2xl">Start Project</a>
             </div>
           </div>
         </div>
@@ -137,7 +139,7 @@ const App = () => {
                   WhatsApp Admin <ArrowUpRight className="group-hover:translate-x-1 transition-transform" />
                 </span>
               </a>
-              <a href="#katalog" className="flex items-center gap-4 text-sm font-black uppercase tracking-widest text-gray-400 hover:text-[#1A1A1A] transition-colors cursor-pointer group no-underline">
+              <a href="#katalog" className="flex items-center gap-4 text-sm font-black uppercase tracking-widest text-gray-400 hover:text-[#1A1A1A] transition-colors cursor-pointer group no-underline text-inherit">
                 Digital Catalog <div className="w-12 h-[2px] bg-gray-200 group-hover:bg-[#FF6600] transition-all group-hover:w-16" />
               </a>
             </div>
@@ -158,7 +160,7 @@ const App = () => {
                 <div className="flex justify-start">
                   <div className="bg-white/90 backdrop-blur-3xl p-8 rounded-[48px] rounded-tl-none shadow-xl border border-white/50 space-y-6 w-full overflow-hidden">
                     <div className="flex items-center gap-5 p-5 bg-orange-50 rounded-[32px] border border-orange-100">
-                      <div className="w-16 h-16 bg-[#FF6600] rounded-2xl flex items-center justify-center text-white shadow-xl">
+                      <div className="w-16 h-16 bg-[#FF6600] rounded-2xl flex items-center justify-center text-white shadow-xl text-2xl font-black">
                         <FileText size={32} />
                       </div>
                       <div className="flex-1">
@@ -222,14 +224,12 @@ const App = () => {
             </div>
           </div>
 
-          {/* Bento Grid */}
           <div className="grid grid-cols-1 md:grid-cols-4 gap-6 auto-rows-fr font-sans">
             {(activeTab === 'apk' ? apkProducts : umumProducts).map((item) => (
               <div
                 key={item.id}
-                className={`${item.size} ${item.color} rounded-[48px] p-8 md:p-12 flex flex-col justify-between group cursor-pointer overflow-hidden relative transition-all duration-700 hover:shadow-[0_40px_80px_rgba(0,0,0,0.1)] hover:-translate-y-2 border border-transparent hover:border-orange-200/50`}
+                className={`${item.size} ${item.color} rounded-[48px] p-8 md:p-12 flex flex-col justify-between group cursor-pointer overflow-hidden relative transition-all duration-700 hover:shadow-[0_40px_80px_rgba(0,0,0,0.1)] hover:-translate-y-2 border border-transparent hover:border-orange-200/50 min-h-[300px]`}
               >
-                {/* Visual Polish: Glass Shine */}
                 <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/40 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-in-out" />
 
                 <div className="relative z-10 flex flex-col flex-grow">
@@ -256,8 +256,6 @@ const App = () => {
                     <ArrowUpRight size={24} strokeWidth={3} />
                   </div>
                 </div>
-
-                {/* Decorative Background Pattern */}
                 <div className="absolute -bottom-10 -right-10 w-40 h-40 bg-current opacity-[0.03] rounded-full scale-50 group-hover:scale-125 transition-transform duration-1000" />
               </div>
             ))}
@@ -282,7 +280,7 @@ const App = () => {
       </section>
 
       {/* Footer */}
-      <footer className="bg-[#FDFCFB] py-20 px-6 border-t border-gray-100 font-sans">
+      <footer id="footer" className="bg-[#FDFCFB] py-20 px-6 border-t border-gray-100 font-sans">
         <div className="max-w-7xl mx-auto">
           <div className="flex flex-col md:flex-row justify-between items-start gap-12 mb-16">
             <div className="space-y-6">
@@ -291,29 +289,29 @@ const App = () => {
                 <span className="font-black text-xl tracking-tighter uppercase italic">Grandcom</span>
               </div>
               <p className="max-w-xs text-gray-400 font-medium">Dominance in Every Print. Percetakan profesional untuk kebutuhan Anda.</p>
-              <div className="space-y-2">
+              <div className="space-y-3">
                 <p className="text-xs font-bold text-gray-500 uppercase flex items-center gap-2">
-                  <MapPin size={14} className="text-[#FF6600]" /> {ADDRESS}
+                  <MapPin size={18} className="text-[#FF6600] shrink-0" /> {ADDRESS}
                 </p>
                 <p className="text-xs font-bold text-gray-500 uppercase flex items-center gap-2">
-                  <MessageCircle size={14} className="text-[#FF6600]" /> 0851 5632 9214
+                  <MessageCircle size={18} className="text-[#FF6600] shrink-0" /> 0851 5632 9214
                 </p>
               </div>
             </div>
 
-            <div className="flex flex-wrap gap-12">
+            <div className="flex flex-wrap gap-16">
               <div className="space-y-4">
                 <h4 className="font-black text-[10px] tracking-widest uppercase text-gray-300">Social</h4>
-                <div className="flex flex-col gap-2 font-bold text-sm">
-                  <a href={INSTAGRAM_LINK} target="_blank" rel="noopener noreferrer" className="hover:text-[#FF6600] transition-colors">Instagram</a>
-                  <a href="#" className="hover:text-[#FF6600] transition-colors">Facebook</a>
+                <div className="flex flex-col gap-3 font-bold text-sm">
+                  <a href={INSTAGRAM_LINK} target="_blank" rel="noopener noreferrer" className="hover:text-[#FF6600] transition-colors no-underline text-inherit">Instagram</a>
+                  <a href="#" className="hover:text-[#FF6600] transition-colors no-underline text-inherit">Facebook</a>
                 </div>
               </div>
               <div className="space-y-4">
                 <h4 className="font-black text-[10px] tracking-widest uppercase text-gray-300">Contact</h4>
-                <div className="flex flex-col gap-2 font-bold text-sm">
-                  <a href={WA_LINK} target="_blank" rel="noopener noreferrer" className="hover:text-[#FF6600] transition-colors">WhatsApp</a>
-                  <a href="mailto:info@grandcom.com" className="hover:text-[#FF6600] transition-colors">Email Us</a>
+                <div className="flex flex-col gap-3 font-bold text-sm">
+                  <a href={WA_LINK} target="_blank" rel="noopener noreferrer" className="hover:text-[#FF6600] transition-colors no-underline text-inherit">WhatsApp</a>
+                  <a href="mailto:info@grandcom.com" className="hover:text-[#FF6600] transition-colors no-underline text-inherit">Email Us</a>
                 </div>
               </div>
             </div>
@@ -322,8 +320,8 @@ const App = () => {
           <div className="pt-12 border-t border-gray-100 flex flex-col md:flex-row justify-between items-center gap-6">
             <p className="text-[10px] font-bold text-gray-400 tracking-[0.3em] uppercase italic">© 2024 Grandcom. All rights reserved.</p>
             <div className="flex gap-8 text-[10px] font-black uppercase tracking-widest text-gray-400">
-              <a href="#" className="hover:text-[#FF6600] transition-colors">Privacy Policy</a>
-              <a href="#" className="hover:text-[#FF6600] transition-colors">Terms of Service</a>
+              <a href="#" className="hover:text-[#FF6600] transition-colors no-underline text-inherit">Privacy Policy</a>
+              <a href="#" className="hover:text-[#FF6600] transition-colors no-underline text-inherit">Terms of Service</a>
             </div>
           </div>
         </div>
